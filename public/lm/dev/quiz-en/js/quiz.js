@@ -272,11 +272,8 @@
     s13: 's14',
     s14: 's16',
   };
-  var ANIMATED = {
-    s1: true,
-    s3: true,
-    s7: true,
-  };
+  var ANIMATED =
+    {}; /* «Пропустити» анімацію більше не показується (s1, s3, s7): кнопка «Далі» є завжди, а «Пропустити» блимала й зникала — правка 01.12.2026 */
   var BAR = {
     s0: {
       label: 'Start analysis',
@@ -419,6 +416,18 @@
     full: qs('[data-lbl-full]'),
     short: qs('[data-lbl-short]'),
   };
+  /* «Переглянути відповіді» на телефоні веде одразу в App Store / Google Play; на комп’ютері — сторінка застосунку на сайті (там же QR) */
+  (function () {
+    var userAgent = navigator.userAgent,
+      store =
+        /iPhone|iPad|iPod/i.test(userAgent) ||
+        (/Macintosh/i.test(userAgent) && navigator.maxTouchPoints > 1)
+          ? bar.link.getAttribute('data-app-store')
+          : /Android/i.test(userAgent)
+            ? bar.link.getAttribute('data-google-play')
+            : '';
+    if (store) bar.link.href = store;
+  })();
   function later(fn, ms) {
     var timer = setTimeout(fn, reduce.matches ? Math.min(ms, 80) : ms);
     timers.push(timer);

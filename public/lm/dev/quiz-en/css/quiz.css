@@ -1380,11 +1380,17 @@ button.chip[aria-pressed="true"] {
   }
 }
 @media (min-width: 900px) and (min-height: 700px) {
-  .funnel__screen:not(.funnel__screen--entry) > :first-child {
-    margin-top: auto;
+  /* вміст коротких екранів — по центру висоти; розпірки замість auto-margins, бо останнім елементом часто є прихована помилка (правка 01.12.2026) */
+  .funnel__screen:not(.funnel__screen--entry)::before,
+  .funnel__screen:not(.funnel__screen--entry)::after {
+    content: "";
+    flex: 1 1 0;
   }
-  .funnel__screen:not(.funnel__screen--entry) > :last-child {
-    margin-bottom: auto;
+  .funnel__screen:not(.funnel__screen--entry)::before {
+    margin-bottom: -12px;
+  }
+  .funnel__screen:not(.funnel__screen--entry)::after {
+    margin-top: -12px;
   }
 }
 
