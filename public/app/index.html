@@ -26,10 +26,11 @@
     // ?g=us|ua|pl|uk|ae — гео явно (для сторінки на GitHub Pages); інакше — за доменом сайту
     var BY_CODE = { us: 'consultantlm.com', ua: 'consultant.net.ua', pl: 'consultant.net.pl', uk: 'consultantlm.uk', ae: 'consultantlm.ae' };
     var q = new URLSearchParams(location.search);
-    var host = BY_CODE[q.get('g')] || location.hostname.replace(/^www\./, ''), g = GEO[host] || GEO['consultantlm.com'];
+    // без гео (загальний QR) — магазини самі відкривають вітрину й мову країни людини
+    var host = BY_CODE[q.get('g')] || location.hostname.replace(/^www\./, ''), g = GEO[host] || null;
     var src = (q.get('src') || 'web').replace(/[^\w-]/g, '');
-    var appStore = 'https://apps.apple.com/' + g.as + '/app/' + IOS_ID;
-    var googlePlay = 'https://play.google.com/store/apps/details?id=' + ANDROID_ID + '&hl=' + g.hl + '&gl=' + g.gl +
+    var appStore = 'https://apps.apple.com/' + (g ? g.as + '/' : '') + 'app/' + IOS_ID;
+    var googlePlay = 'https://play.google.com/store/apps/details?id=' + ANDROID_ID + (g ? '&hl=' + g.hl + '&gl=' + g.gl : '') +
       '&referrer=' + encodeURIComponent('utm_source=' + src + '&utm_medium=redirect');
     var ua = navigator.userAgent;
     var isIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
