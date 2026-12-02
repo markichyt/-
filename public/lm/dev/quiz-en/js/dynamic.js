@@ -12,7 +12,7 @@
   var root = document.getElementById('funnel');
   if (!root) return;
   var locale = window.QUIZ_LOCALE || {};
-  var APP_URL = 'https://markichyt.github.io/-/app/?g=us&src=quiz-dynamic';
+  var APP_URL = 'https://consultantlm.com/download?src=quiz-dynamic';
   function stepText(n, m) {
     return locale.step ? locale.step(n, m) : 'Step ' + n + ' of ' + m;
   }
