@@ -13,12 +13,9 @@
 /* список «до звонка» на светлой карточке */
 .pi__tips { font-size: 15px; gap: 10px; }
 
-/* выбор штата — системный список в оболочке поля ввода */
-.pi__select { position: relative; }
-.pi__select-field { appearance: none; -webkit-appearance: none; padding-right: 48px; cursor: pointer; text-overflow: ellipsis; }
-.pi__select-field:focus-visible { outline: 2px solid var(--color-text); outline-offset: 2px; }
-.pi__select-field[data-invalid="true"] { box-shadow: inset 0 0 0 1px var(--color-text); }
-.pi__select-icon { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--color-gray-600); }
+/* выбор штата — поле с подсказками дизайн-системы (.q-search из quiz.css); здесь только высота и прокрутка длинного списка */
+.pi__state-list { max-height: min(264px, 38vh); overflow-y: auto; overscroll-behavior: contain; }
+#state-input[data-invalid="true"] { box-shadow: inset 0 0 0 1px var(--color-text); }
 
 /* подпись группы чипов — как у поля */
 .pi__legend { padding: 0; margin-bottom: 8px; font-size: 15px; font-weight: 600; }
