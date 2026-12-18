@@ -1,0 +1,32 @@
+/* Квиз «Personal injury» — только то, чего нет в quiz.css: карточки разбора, выбор штата, список «до звонка».
+   Подключается после quiz.css. Значения — токены design-system/tokens.css. */
+
+/* разбор по ответам: иконка + подпись + текст */
+.pi__cards { display: grid; gap: 8px; }
+.pi__card { flex-direction: row; align-items: flex-start; gap: 12px; padding: 14px 16px; }
+.pi__card-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.pi__card-text { margin: 0; font-size: 15px; line-height: 1.5; text-wrap: pretty; }
+.pi__block { display: flex; flex-direction: column; gap: 8px; }
+.pi__points { font-size: 15px; gap: 8px; }
+.pi__points li, .pi__tips li { align-items: center; line-height: 1.4; }
+
+/* список «до звонка» на светлой карточке */
+.pi__tips { font-size: 15px; gap: 10px; }
+
+/* выбор штата — системный список в оболочке поля ввода */
+.pi__select { position: relative; }
+.pi__select-field { appearance: none; -webkit-appearance: none; padding-right: 48px; cursor: pointer; text-overflow: ellipsis; }
+.pi__select-field:focus-visible { outline: 2px solid var(--color-text); outline-offset: 2px; }
+.pi__select-field[data-invalid="true"] { box-shadow: inset 0 0 0 1px var(--color-text); }
+.pi__select-icon { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--color-gray-600); }
+
+/* подпись группы чипов — как у поля */
+.pi__legend { padding: 0; margin-bottom: 8px; font-size: 15px; font-weight: 600; }
+
+/* длинные подписи плиток первого экрана (ru / uk) переносятся, а не обрезаются */
+.funnel__options--grid .q-option__label { text-wrap: balance; }
+
+/* первый экран: 10 видов происшествий — две колонки на любой ширине (в три колонки длинные подписи ломались посреди слова) */
+.funnel[data-step="start"] .funnel__options--grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.funnel__options--grid .q-option__label { overflow-wrap: normal; word-break: normal; }
+@media (max-width: 359px) { .funnel[data-step="start"] .funnel__options--grid .q-option__label { font-size: 13px; } }
