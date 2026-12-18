@@ -27,3 +27,11 @@
 .funnel[data-step="start"] .funnel__options--grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .funnel__options--grid .q-option__label { overflow-wrap: normal; word-break: normal; }
 @media (max-width: 359px) { .funnel[data-step="start"] .funnel__options--grid .q-option__label { font-size: 13px; } }
+
+/* пометка о партнёрстве ConsultantLM × The Sanders Law Firm — тонкая строка под шапкой на всех экранах */
+.pi__partner { display: flex; align-items: center; gap: 8px; width: min(600px, 100% - 2 * var(--gutter)); margin: 0 auto; padding-bottom: 8px; font-size: 12px; line-height: 1; color: var(--color-gray-600); }
+.pi__partner-label { white-space: nowrap; }
+.pi__partner-logo { height: 16px; width: auto; }
+.pi__partner-logo--dark { display: none; }
+.is-dark .pi__partner-logo--light { display: none; }
+.is-dark .pi__partner-logo--dark { display: block; }
