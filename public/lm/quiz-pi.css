@@ -28,10 +28,20 @@
 .funnel__options--grid .q-option__label { overflow-wrap: normal; word-break: normal; }
 @media (max-width: 359px) { .funnel[data-step="start"] .funnel__options--grid .q-option__label { font-size: 13px; } }
 
-/* пометка о партнёрстве ConsultantLM × The Sanders Law Firm — тонкая строка под шапкой на всех экранах */
-.pi__partner { display: flex; align-items: center; gap: 8px; width: min(600px, 100% - 2 * var(--gutter)); margin: 0 auto; padding-bottom: 8px; font-size: 12px; line-height: 1; color: var(--color-gray-600); }
-.pi__partner-label { white-space: nowrap; }
-.pi__partner-logo { height: 16px; width: auto; }
+/* партнёрство ConsultantLM × The Sanders Law Firm: два логотипа равного веса в одну строку, между ними тонкая черта.
+   Ширины делятся пропорционально, чтобы на глаз логотипы были одной величины (у Sanders знак вытянутее) */
+.pi__brands { display: grid; grid-template-columns: minmax(0, 12fr) 1px minmax(0, 13fr); align-items: center; gap: 10px; justify-content: start; }
+.pi__brands > * { max-width: 100%; }
+.pi__brands .funnel__brand { margin: 0; max-width: 176px; }
+.pi__brands .funnel__brand img { width: 100%; height: auto; }
+.pi__brands-sep { align-self: stretch; margin-block: 14px; background: var(--color-gray-300); }
+.pi__partner { display: flex; max-width: 204px; }
+.pi__partner-logo { width: 100%; height: auto; }
 .pi__partner-logo--dark { display: none; }
 .is-dark .pi__partner-logo--light { display: none; }
 .is-dark .pi__partner-logo--dark { display: block; }
+/* счётчик шагов — справа от полосы прогресса */
+.pi__progress:not([hidden]) { display: flex; align-items: center; gap: 12px; }
+.pi__progress .progress { flex: 1 1 auto; min-width: 0; }
+.pi__progress .funnel__step { flex: none; }
+@media (min-width: 440px) { .pi__brands { grid-template-columns: 176px 1px 204px; gap: 14px; } }
